@@ -1,6 +1,5 @@
 const core = require("@actions/core");
 const github = require('@actions/github');
-const fetch = require("node-fetch");
 
 const { buildSlackAttachments, formatChannelName } = require('./src/utils');
 
@@ -40,7 +39,6 @@ const { buildSlackAttachments, formatChannelName } = require('./src/utils');
       body: JSON.stringify(payload),
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "Content-Length": payload.length,
         Authorization: `Bearer ${slackBotToken}`,
         Accept: "application/json",
       },
